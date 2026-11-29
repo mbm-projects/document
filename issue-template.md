@@ -950,3 +950,11 @@ serviceでイベントがない場合は`EventNotFoundException`（404 / `EVENT_
 
 #### その他
 このタスクのブランチ名を決めたり、その他の留意点等を記載する
+
+
+### 5.Swagger UIの内容を作成する
+作成手順は以下のとおりである([https://mbm-projects.github.io/document/swagger-ui-template#crud-api-%E4%BB%95%E6%A7%98%E6%9B%B8%E4%BD%9C%E6%88%90issue%E3%81%A7%E3%81%AE%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86](https://mbm-projects.github.io/document/swagger-ui-template#crud-api-%E4%BB%95%E6%A7%98%E6%9B%B8%E4%BD%9C%E6%88%90issue%E3%81%A7%E3%81%AE%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86))
+
+### 6.内容をpushしprを作成する
+
+### 7.レビューを受ける
