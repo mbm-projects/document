@@ -255,13 +255,13 @@ AppRouterを使用しAPI通信、画面の状態管理、バリデーション�
     | 2xx | - | 正常。`handleApiError` は `undefined` を返す |
     | 400 バリデーション（`VALIDATION_ERROR`） | `handleApiError` | 遷移せず `fieldErrors` を戻り値で返す → `_hooks` で `applyFieldErrors` により各項目にエラーをセットする |
     | 401 認証切れ | `handleApiError` | `redirect()` でログイン画面（`ROUTES.LOGIN`）へ |
-    | 403 権限なし | `handleApiError` | `redirect()` でエラー画面（`ROUTES.ERROR`）へ（`title`・`message` を渡す） |
+    | 403 権限なし | `handleApiError` | `redirect()` でエラー画面（`ROUTES.ERROR`）へ（`code` を渡す） |
     | 上記以外（404・409・5xx、400 `INVALID_PARAMETER` など） | `handleApiError` | 「予期せぬエラー」としてエラー画面へ `redirect()` |
     | ネットワーク断・応答の解析失敗 | `customFetch` → `handleApiError` | `customFetch` が `status: 0` で返し、上記以外と同じく「予期せぬエラー」としてエラー画面へ |
     | 画面ごとに扱いを変えたいエラー（404の未存在、409の競合など） | 各 `_services` | `handleApiError` を呼ぶ前に判定し、戻り値で `_hooks` に伝える |
 
     ※ 通信失敗や予期せぬエラーではエラー画面へ遷移するため、フォームの入力内容は失われる。
-    ※ 403 の `title`・`message` は、URL のクエリでエラー画面に渡す。URL から受け取った文言をそのまま表示する仕様のため、文言に機密情報を含めない。
+    ※ エラー画面には、文言ではなくコード（`?code=forbidden` など）だけをクエリで渡す。文言は `src/constants/errors.ts` に定義し、エラー画面がコードから引く。URL を書き換えられても、定義済みの文言以外は表示されない。未知のコード・コードなしは「予期せぬエラー」を表示する。
     ※ 画面ごとの文言の出し分けが要件にあるエラーだけを、各 `_services` で個別に判定する。
     
 - *_hooks**
