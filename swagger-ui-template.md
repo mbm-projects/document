@@ -26,6 +26,7 @@
 - `multipart/form-data`の場合は、RequestのDTOに`@Setter`を付ける
 - `@Schema`には、バリデーションで表現されない仕様（ファイルの形式・サイズなど）は書かない。ApiDocに書く
 - ResponseのDTOには、`@Getter`・`@Builder`・`@Schema`を付ける
+- ResponseのDTO（トップレベル）の先頭には、ログインユーザーのロール（`RoleType role`。ブース系など複数持ちうる場合は `List<RoleType> roles`）を必ず持たせ、ApiDocのレスポンスの表・例にも書く（書き込みAPIも同じ。ログイン不要の公開API・CSRFトークン取得・試験用は対象外）
 
 ### ApiDoc
 
@@ -73,6 +74,7 @@
 - `multipart/form-data`の場合は、RequestのDTOに`@Setter`を付ける。
 - `@Schema`には、バリデーションで表現されない仕様（ファイルの形式・サイズなど）は書かない。ApiDocに書く。
 - ResponseのDTOには、`@Getter`・`@Builder`・`@Schema`を付ける。
+- ResponseのDTO（トップレベル）の先頭には、ログインユーザーのロール（`RoleType role`。ブース系など複数持ちうる場合は `List<RoleType> roles`）を必ず持たせ、ApiDocのレスポンスの表・例にも書く（書き込みAPIも同じ。ログイン不要の公開API・CSRFトークン取得・試験用は対象外）。
 
 ## ApiDoc
 - `{機能名}ApiDoc`クラスの中に、HTTPメソッド名のアノテーション（`@Post`・`@Get`・`@Put`・`@Delete`）を`@interface`で定義する。規約（config.md）に従う。
@@ -385,7 +387,7 @@ public class EventOverviewResponse {
 ### 3. レスポンスクラスを作成する(Response DTO)
 以下のものを考え記述する  
 - ロールごとにレスポンスの形の変更が必要か
-- 必要なフィールド(roleは必ず含めること)
+- 必要なフィールド(`role` は必ず含めること。ブース系など複数のロールを持ちうる場合は `List<RoleType> roles`。作成・更新・一時保存・申請・判定などの書き込みAPIも同じ。ログイン不要の公開API・CSRFトークン取得・試験用・レスポンスボディがないAPIは対象外)
 - `@Schema`の内容(細かい内容は下記に記載あり)
 ※ロールごとにレスポンスの内容(フィールド構成)が変わる場合は複数個クラスを作成する
 #### `@Schema`属性について
