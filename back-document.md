@@ -394,6 +394,7 @@ Controllerが返却するレスポンス内容を表現するオブジェクト�
 - **戻り値**
     - フィールドに関するもの(`@Getter` のみ)
 - **制約**
+    - トップレベルのレスポンスの先頭には、ログインユーザーのロール（`role` か `roles`）を必ず持たせる(「レスポンスにロールを含める」を参照。レビューでの確認項目とする)
     - フィールドには必ず `@Schema(requiredMode = Schema.RequiredMode.REQUIRED)` を付与する
         - OpenAPI の `required` に出力し、フロントエンドの自動生成型（Orval）でプロパティがオプショナル（`?:`）にならないようにするため
         - `requiredMode` は仕様書への記載のみで、実行時のチェックは行わない。必須としたフィールドは、バックエンドが必ず値を設定する
@@ -936,6 +937,20 @@ Controllerには仕様書の記述を直接書かず、この層のアノテー�
 ```
 
 ## その他
+### レスポンスにロールを含める
+
+APIのレスポンス（トップレベル）には、ログインユーザーのロールを必ず含める（フロントが、画面の表示を出し分けるため）。
+取得だけでなく、作成・更新・一時保存・申請・判定などの書き込みAPIも含む。
+
+| ロールの持ち方 | フィールド（レスポンスの先頭に置く） | 設定する値 | 例 |
+| --- | --- | --- | --- |
+| 1つに定まる | `RoleType role` | `ADMIN` か `STUDENT` の場合は `RoleUtil.resolveAdminOrStudent(CurrentUserRoles.get())` | `EventListResponse` |
+| ブース系など、複数持ちうる | `List<RoleType> roles` | 持っているロールすべて。`CurrentUserRoles.get().stream().sorted().toList()` | `BoothDetailResponse`, `BoothMemberListResponse` |
+
+- 対象外：ログイン不要の公開API、CSRFトークン取得、試験用のAPI、レスポンスボディがないAPI
+- APIのIssueのレスポンス表と、ApiDocのレスポンスの表・例にも `role`／`roles` を書く
+- Issue・PRのレビューでは、レスポンスに `role`／`roles` があることを必ず確認する
+
 ### ログインユーザーのロールを取り出す
 
 Controller・Service・その他の処理で、ログインユーザーのロールが必要な場合は
