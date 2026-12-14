@@ -649,3 +649,313 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 - 日本語で行う
 - PRは変更内容まで記載する
 - PRは親issueにサブissueして作成する
+
+---
+
+# 共通コンポーネント一覧
+
+`src/components/` にある部品の一覧（2026-12-14 時点）。同じ役割の部品を作る前にここを確認する。部品を追加・変更したら、この一覧も更新する。
+
+- パスは `src/components/` からの相対パス。import は `@/components/...`（フォルダになっている部品は、フォルダまでを指定する）
+- `?` が付く props は省略できる。（ ）内は省略したときの値
+- 「標準属性」は、その HTML 要素が受け取れる属性（`className`・`id`・`aria-*` など）もそのまま渡せることを表す
+
+| 部品 | パス | 役割 |
+| --- | --- | --- |
+| `Badge` | `ui/common/Badge.tsx` | 色付きのバッジ |
+| `Button` | `ui/common/Button.tsx` | ボタン |
+| `Card` | `ui/common/Card.tsx` | まとまりを表示するカード |
+| `CheckBox` | `ui/common/CheckBox.tsx` | チェックボックス |
+| `CopyButton` | `ui/common/CopyButton.tsx` | テキストをコピーするボタン |
+| `HeadingText` | `ui/common/HeadingText.tsx` | 見出し |
+| `HelpText` | `ui/common/HelpText.tsx` | 「?」付きの補足説明 |
+| `IconButton` | `ui/common/IconButton.tsx` | アイコンだけのボタン |
+| `Input` | `ui/common/Input.tsx` | 1行の入力欄 |
+| `InputLabel` | `ui/common/InputLabel.tsx` | 入力項目名のラベル |
+| `Loading` | `ui/common/Loading.tsx` | 読み込み中のスピナー |
+| `Pagination` | `ui/common/Pagination.tsx` | ページ送り |
+| `Pulldown` | `ui/common/Pulldown/` | プルダウン（検索付きにもできる） |
+| `Table` | `ui/common/Table/` | 一覧の表 |
+| `Text` | `ui/common/Text.tsx` | 本文テキスト |
+| `Textarea` | `ui/common/Textarea.tsx` | 複数行の入力欄 |
+| `Toggle` | `ui/common/Toggle.tsx` | ON / OFF の切り替え |
+| `ApplicationFooterNav` | `ui/ApplicationFooterNav/` | 申請画面の下部のナビゲーション |
+| `CaveatArea` | `ui/CaveatArea.tsx` | 締め切りなどの注意書き |
+| `ReviewStatusBadge` | `ui/ReviewStatusBadge/` | 審査ステータスのバッジ |
+| `Sidebar` | `ui/Sidebar/` | サイドバー |
+| `TabNavigation` | `ui/TabNavigation/` | タブ |
+| `ManageLayout` | `layout/ManageLayout.tsx` | `manage/` 配下の共通レイアウト |
+| `Footer` | `layout/Footer.tsx` | フッター |
+| `StudentAccountForm` | `pages/studentAccountForm/StudentAccountForm.tsx` | 学生アカウント情報の入力フォーム |
+| `PasswordField` | `pages/studentAccountForm/PasswordField.tsx` | 表示切り替え付きのパスワード欄 |
+| `EyeIcon` | `pages/studentAccountForm/EyeIcon.tsx` | パスワード欄の目のアイコン |
+
+## 汎用部品（`ui/common/`）
+
+### Badge
+
+`ui/common/Badge.tsx` ／ `<span>` の標準属性
+
+- `children`: `ReactNode`
+- `bgColor?`: `"default" | "primary" | "success" | "info" | "danger"`（`"default"`）
+- `size?`: `"sm" | "md" | "lg"`（`"md"`）
+- `shape?`: `"pill" | "rounded"`（`"pill"`）
+- `count?`: `number` 指定したときだけ件数を表示
+- `maxCount?`: `number`（`99`）超えると `99+`
+
+### Button
+
+`ui/common/Button.tsx` ／ `<button>` の標準属性（`type` の既定は `"button"`）
+
+- `children`: `ReactNode`
+- `variant?`: `"primary" | "secondary" | "danger" | "dark"`（`"primary"`）
+- `shape?`: `"rounded" | "square"`（`"rounded"`）
+- `size?`: `"sm" | "md" | "lg"`（`"md"`）
+- `loading?`: `boolean`（`false`）処理中は押せない（二重送信の防止）
+- `fullWidth?`: `boolean`（`false`）
+
+### Card
+
+`ui/common/Card.tsx` ／ `<div>` の標準属性（`title` を除く）
+
+- `children`: `ReactNode`
+- `title?`: `ReactNode`
+- `variant?`: `"outlined" | "filled"`（`"outlined"`）
+- `shape?`: `"rounded" | "square"`（`"rounded"`）
+- `padding?`: `"none" | "md"`（`"md"`）
+
+### CheckBox
+
+`ui/common/CheckBox.tsx` ／ `<input>` の標準属性（`type`・`size` を除く）
+
+- `label?`: `ReactNode` 指定しない場合は `aria-label` を渡す
+- `labelPosition?`: `"left" | "right"`（`"right"`）
+- `size?`: `"sm" | "md" | "lg"`（`"md"`）
+- `error?`: `boolean`（`false`）
+
+### CopyButton
+
+`ui/common/CopyButton.tsx` ／ `Button` の props（`onClick`・`type` を除く）
+
+- `text`: `string` コピーするテキスト
+- `children?`: `ReactNode`（`"コピー"`）
+- `copiedLabel?`: `ReactNode`（`"コピーしました"`）
+- `resetDelay?`: `number`（`2000` ミリ秒）
+- `onCopy?`: `(text: string) => void`
+- `onError?`: `(error: unknown) => void`
+- `variant?`・`size?`: `Button` と同じ（既定は `"secondary"`・`"sm"`）
+
+### HeadingText
+
+`ui/common/HeadingText.tsx` ／ 見出しタグの標準属性
+
+- `children`: `ReactNode`
+- `as?`: `"h1" | "h2" | "h3" | "h4"`（`"h2"`）
+- `underline?`: `boolean`（`true`）青い下線
+
+### HelpText
+
+`ui/common/HelpText.tsx` ／ `<p>` の標準属性
+
+- `children`: `ReactNode`
+
+### IconButton
+
+`ui/common/IconButton.tsx` ／ `<button>` の標準属性
+
+- `icon`: `ReactNode`
+- `aria-label`: `string` 必須
+- `variant?`: `"primary" | "secondary" | "danger" | "ghost"`（`"secondary"`）
+- `shape?`: `"rounded" | "square" | "circle"`（`"rounded"`）
+- `size?`: `"sm" | "md" | "lg"`（`"md"`）
+- `loading?`: `boolean`（`false`）
+
+### Input
+
+`ui/common/Input.tsx` ／ `<input>` の標準属性（`type` の既定は `"text"`）
+
+- `error?`: `boolean`（`false`）枠線を赤にする。エラーメッセージは使う側で表示する
+
+### InputLabel
+
+`ui/common/InputLabel.tsx` ／ `<label>` の標準属性
+
+- `children`: `ReactNode`
+- `isRequired?`: `boolean`（`false`）赤い `*` を表示
+- `showColon?`: `boolean`（`true`）末尾の `:` を表示
+
+### Loading
+
+`ui/common/Loading.tsx`
+
+- `size?`: `"sm" | "md" | "lg"`（`"md"`）
+- `color?`: `"primary" | "white"`（`"primary"`）
+- `overlay?`: `boolean`（`false`）画面全体を覆って操作を止める
+- `label?`: `string`（`"読み込み中"`）読み上げ用
+- `className?`: `string`
+
+### Pagination
+
+`ui/common/Pagination.tsx` ／ `<nav>` の標準属性
+
+- `currentPage`: `number`（1 始まり）
+- `totalPages`: `number` 1 以下なら何も表示しない
+- `onPageChange`: `(page: number) => void`
+
+### Pulldown
+
+`ui/common/Pulldown/` ／ `<select>` の標準属性（`size`・`multiple` を除く）。型 `PulldownOption`・`PulldownProps` も同じ場所から import する
+
+- `options`: `PulldownOption[]`（`{ value: string; label: string; disabled?: boolean }`）
+- `placeholder?`: `string`
+- `size?`: `"sm" | "md" | "lg"`（`"md"`）
+- `error?`: `boolean`（`false`）
+- `searchable?`: `boolean`（`false`）検索欄を表示
+- `searchPlaceholder?`: `string`（`"検索"`）
+
+### Table
+
+`ui/common/Table/` ／ `<table>` の標準属性。型 `TableColumn<T>`・`TableProps<T>` も同じ場所から import する
+
+- `columns`: `TableColumn<T>[]`
+  - `key`: `string`
+  - `header`: `ReactNode`
+  - `render`: `(row: T) => ReactNode`
+  - `align?`: `"left" | "center" | "right"`（`"left"`）
+  - `width?`: `string`（例：`"120px"`）
+  - `grow?`: `boolean`（`false`）余った幅を分け合う
+- `data`: `T[]`
+- `rowKey`: `(row: T) => string | number`
+- `emptyMessage?`: `ReactNode`（`"データがありません"`）
+- `onRowClick?`: `(row: T) => void`
+
+### Text
+
+`ui/common/Text.tsx` ／ `<p>` の標準属性
+
+- `as?`: `"p" | "span"`（`"p"`）
+- `color?`: `"default" | "muted" | "primary" | "danger"`（`"default"`）
+- `size?`: `"sm" | "md" | "lg"`（`"md"`）
+- `weight?`: `"regular" | "bold"`（`"regular"`）
+- `align?`: `"left" | "center" | "right"`（`"left"`）`span` では効かない
+
+### Textarea
+
+`ui/common/Textarea.tsx` ／ `<textarea>` の標準属性（`rows` の既定は `6`）
+
+- `error?`: `boolean`（`false`）
+- `resize?`: `"none" | "vertical"`（`"vertical"`）
+
+### Toggle
+
+`ui/common/Toggle.tsx` ／ `<input>` の標準属性（`type`・`size` を除く）
+
+- `label?`: `ReactNode` 指定しない場合は `aria-label` を渡す
+- `labelPosition?`: `"left" | "right"`（`"left"`）
+- `checkedText?`・`uncheckedText?`: `ReactNode` スイッチ内の文字
+- `checkedIcon?`・`uncheckedIcon?`: `ReactNode` つまみ内のアイコン
+- `bgColor?`: `"primary" | "success" | "info" | "danger"`（`"primary"`）
+- `size?`: `"sm" | "md" | "lg"`（`"md"`）
+
+## 用途が決まった部品（`ui/`）
+
+フォルダの中の内部部品は直接 import せず、フォルダ（`index.ts`）から import する。
+
+### ApplicationFooterNav
+
+`ui/ApplicationFooterNav/`。型 `ActionPattern`・`ActionKey`・`ApplicationFooterNavProps`
+
+- `currentStep`: `number`（1 始まり）
+- `totalSteps`: `number`
+- `onStepChange`: `(step: number) => void`
+- `status?`: `ReactNode`
+- `actionPattern?`: `"withdraw" | "reapply" | "cancelOrApply" | "none"`（`"none"`）
+- `onWithdraw?`・`onReapply?`・`onCancel?`・`onApply?`: `() => void` 渡したボタンだけ表示
+- `submittingAction?`: `"withdraw" | "reapply" | "cancel" | "apply"` 送信中のボタン。指定中はほかの操作を押せない
+- `className?`: `string`
+
+### CaveatArea
+
+`ui/CaveatArea.tsx` ／ `<div>` の標準属性
+
+- `children`: `ReactNode`
+- `label?`: `ReactNode`
+- `align?`: `"left" | "center"`（`"center"`）
+
+### ReviewStatusBadge
+
+`ui/ReviewStatusBadge/`。型 `Status`・`ReviewStatusBadgeProps`
+
+- `status`: `Status`（ステータスの表示名。色は自動で決まる。一覧は `config/constants.ts`）
+- ほかに `Badge` の props（`bgColor`・`children` を除く）
+
+### Sidebar
+
+`ui/Sidebar/`。型 `SidebarProps`・`SidebarNavGroup`・`SidebarNavItem`・`SidebarUser`
+
+- `navGroups`: `SidebarNavGroup[]`
+  - `SidebarNavGroup`: `{ id: string; label: string; items: SidebarNavItem[] }`
+  - `SidebarNavItem`: `{ id: string; label: string; path: string; icon?: ReactNode }`
+- `user`: `SidebarUser | null`（`{ name: string }`。`null` は「ゲスト」）
+- `nextEventDate?`: `Date | string | null`（`null`）
+- `className?`: `string`
+
+### TabNavigation
+
+`ui/TabNavigation/`。型 `TabItem`・`TabNavigationProps`、関数 `getTabId(panelId, tabId)`
+
+- `items`: `TabItem[]`（`{ id: string; label: string; disabled?: boolean; badge?: number | string }`）
+- `activeTabId`: `string`
+- `onChange`: `(tabId: string) => void`
+- `className?`: `string`
+- `aria-label?`: `string`
+- `panelId?`: `string` 切り替える表示部分の id
+
+## レイアウト（`layout/`）
+
+### ManageLayout
+
+`layout/ManageLayout.tsx`
+
+- `navGroups`: `SidebarNavGroup[]`
+- `user`: `SidebarUser`
+- `children`: `ReactNode`
+
+### Footer
+
+`layout/Footer.tsx` ／ props なし
+
+## 複数の画面で使う部品（`pages/`）
+
+### StudentAccountForm
+
+`pages/studentAccountForm/StudentAccountForm.tsx`
+
+- `title`: `string`
+- `submitLabel`: `string`
+- `control`: `Control<StudentAccountFormValues>`（react-hook-form）
+- `errors`: `FieldErrors<StudentAccountFormValues>`
+- `departments`: `DepartmentOption[]`
+- `courses`: `CourseOption[]`
+- `homeroomTeachers`: `HomeroomTeacherOption[]`
+- `onDepartmentChange`: `() => void`
+- `onSubmit`: `React.FormEventHandler<HTMLFormElement>`
+- `isSubmitting?`: `boolean`（`false`）
+
+型は `@/types/studentAccountForm` にある。
+
+### PasswordField
+
+`pages/studentAccountForm/PasswordField.tsx`
+
+- `id`: `string`
+- `value`: `string`
+- `onChange`: `(value: string) => void`
+- `onBlur?`: `() => void`
+- `error?`: `string` エラーメッセージ
+
+### EyeIcon
+
+`pages/studentAccountForm/EyeIcon.tsx`
+
+- `isVisible`: `boolean`
