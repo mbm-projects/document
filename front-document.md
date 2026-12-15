@@ -1,5 +1,7 @@
 # フロントエンド開発規約
 
+APIの呼び方、`useForm` / `Controller`、エラー処理などの書き方の例は、[画面実装マニュアル](https://mbm-projects.github.io/document/front-manual)を参照する。
+
 ## ディレクトリ構成
 
 ### tree構成
