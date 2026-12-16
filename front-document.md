@@ -685,6 +685,7 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 | `ApplicationFooterNav` | `ui/ApplicationFooterNav/` | 申請画面の下部のナビゲーション |
 | `CaveatArea` | `ui/CaveatArea.tsx` | 締め切りなどの注意書き |
 | `ReviewStatusBadge` | `ui/ReviewStatusBadge/` | 審査ステータスのバッジ |
+| `SearchBox` | `ui/SearchBox/` | 検索欄の枠（検索・リセットのボタン） |
 | `Sidebar` | `ui/Sidebar/` | サイドバー |
 | `TabNavigation` | `ui/TabNavigation/` | タブ |
 | `ManageLayout` | `layout/ManageLayout.tsx` | `manage/` 配下の共通レイアウト |
@@ -711,7 +712,7 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 `ui/common/Button.tsx` ／ `<button>` の標準属性（`type` の既定は `"button"`）
 
 - `children`: `ReactNode`
-- `variant?`: `"primary" | "secondary" | "danger" | "dark"`（`"primary"`）
+- `variant?`: `"primary" | "secondary" | "danger" | "dark" | "outline"`（`"primary"`）`outline` は白地にオレンジの枠線・文字
 - `shape?`: `"rounded" | "square"`（`"rounded"`）
 - `size?`: `"sm" | "md" | "lg"`（`"md"`）
 - `loading?`: `boolean`（`false`）処理中は押せない（二重送信の防止）
@@ -911,6 +912,20 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 
 - `status`: `Status`（ステータスの表示名。色は自動で決まる。一覧は `config/constants.ts`）
 - ほかに `Badge` の props（`bgColor`・`children` を除く）
+
+### SearchBox
+
+`ui/SearchBox/`。型 `SearchBoxProps`。見た目と操作の枠だけを持ち、検索項目と値は親が持つ（`useForm` + `Controller`）
+
+- `children`: `ReactNode` 検索項目（`InputLabel`・`Input`・`Pulldown` など。段の分け方も親が決める）
+- `onSubmit`: `(event) => void | Promise<void>` 検索ボタン・Enter キー（`form.handleSubmit(...)` をそのまま渡す）
+- `onReset?`: `() => void` リセットボタン（`form.reset()` など）。渡したときだけ表示
+- `option?`: `ReactNode` ボタンの段の左に置く要素（チェックボックスなど）
+- `submitLabel?`: `string`（`"検索"`）
+- `resetLabel?`: `string`（`"リセット"`）
+- `isSubmitting?`: `boolean`（`false`）処理中は検索（Enter キーも含む）・リセットができない
+- `disabled?`: `boolean`（`false`）中の項目とボタンをすべて操作できなくする
+- `className?`: `string`
 
 ### Sidebar
 
