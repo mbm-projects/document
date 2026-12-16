@@ -676,6 +676,7 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 | `InputLabel` | `ui/common/InputLabel.tsx` | 入力項目名のラベル |
 | `Loading` | `ui/common/Loading.tsx` | 読み込み中のスピナー |
 | `Pagination` | `ui/common/Pagination.tsx` | ページ送り |
+| `Popup` | `ui/common/Popup/` | 確認・お知らせのポップアップ（モーダル） |
 | `Pulldown` | `ui/common/Pulldown/` | プルダウン（検索付きにもできる） |
 | `Table` | `ui/common/Table/` | 一覧の表 |
 | `Text` | `ui/common/Text.tsx` | 本文テキスト |
@@ -803,6 +804,26 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 - `currentPage`: `number`（1 始まり）
 - `totalPages`: `number` 1 以下なら何も表示しない
 - `onPageChange`: `(page: number) => void`
+
+### Popup
+
+`ui/common/Popup/`。型 `PopupProps`
+
+- `open`: `boolean`
+- `buttons`: `"single" | "double"` ボタン 1 つ（承諾）/ 2 つ（キャンセル＋承諾）
+- `onConfirm`: `() => void` 承諾のボタン
+- `onClose`: `() => void` `"single"` のときだけ渡す（必須）。× ボタン・Esc キー
+- `onCancel`: `() => void` `"double"` のときだけ渡す（必須）。キャンセルのボタン・× ボタン・Esc キー
+- `cancelLabel?`: `string`（`"キャンセル"`）`"double"` のときだけ
+- `children`: `ReactNode` 本文
+- `title` か `aria-label` のどちらか一方が必須
+  - `title`: `ReactNode` 見出し
+  - `aria-label`: `string` 見出しがないときの読み上げ用の名前
+- `icon?`: `"warning" | "none"`（`"none"`）
+- `confirmLabel?`: `string`（`"OK"`）
+- `confirmColor?`: `"primary" | "danger"`（`"primary"`）
+- `maxWidth?`: `number`（`560`）横幅の最大（px）
+- `isConfirming?`: `boolean`（`false`）承諾の処理中。ほかのボタン・× ボタン・Esc キーを止める
 
 ### Pulldown
 
