@@ -656,7 +656,7 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 
 # 共通コンポーネント一覧
 
-`src/components/` にある部品の一覧（2026-12-14 時点）。同じ役割の部品を作る前にここを確認する。部品を追加・変更したら、この一覧も更新する。
+`src/components/` にある部品の一覧（2026-12-17 時点）。同じ役割の部品を作る前にここを確認する。部品を追加・変更したら、この一覧も更新する。
 
 - パスは `src/components/` からの相対パス。import は `@/components/...`（フォルダになっている部品は、フォルダまでを指定する）
 - `?` が付く props は省略できる。（ ）内は省略したときの値
@@ -693,6 +693,9 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 | `StudentAccountForm` | `pages/studentAccountForm/StudentAccountForm.tsx` | 学生アカウント情報の入力フォーム |
 | `PasswordField` | `pages/studentAccountForm/PasswordField.tsx` | 表示切り替え付きのパスワード欄 |
 | `EyeIcon` | `pages/studentAccountForm/EyeIcon.tsx` | パスワード欄の目のアイコン |
+| `JudgeField` | `pages/application/JudgeField.tsx` | 申請の項目ごとの「承認」トグルとコメント欄（承認者用） |
+| `RejectReason` | `pages/application/RejectReason.tsx` | 拒否・却下された項目に出す、赤枠の「却下理由」 |
+| `NoticePopup` | `pages/application/NoticePopup.tsx` | 申請時注意事項のポップアップ |
 
 ## 汎用部品（`ui/common/`）
 
@@ -997,3 +1000,28 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 `pages/studentAccountForm/EyeIcon.tsx`
 
 - `isVisible`: `boolean`
+
+### JudgeField
+
+`pages/application/JudgeField.tsx`。値は持たず、親が `useForm` + `Controller` で渡す
+
+- `label`: `string` 何の項目の判定か（読み上げ用）
+- `isApproved`: `boolean` 承認するか（`false` は拒否）
+- `comment`: `string` コメント（拒否の理由）
+- `onApprovedChange`: `(isApproved: boolean) => void` トグルを切り替えたとき
+- `onCommentChange`: `(comment: string) => void` コメントを書き換えたとき
+- `error?`: `string` コメント欄の下に赤字で表示
+
+### RejectReason
+
+`pages/application/RejectReason.tsx`。出す条件（拒否・却下の画面だけ。修正中の入力画面には出さない）は使う側で判断する
+
+- `reason`: `string` 却下理由の本文（改行はそのまま表示）
+
+### NoticePopup
+
+`pages/application/NoticePopup.tsx`。`Popup`（`buttons="single"`）で表示する。OK ボタン・× ボタン・Esc キーのどれでも `onClose` を呼ぶ
+
+- `isOpen`: `boolean` 開いているか
+- `onClose`: `() => void` 閉じるとき
+- `notice`: `string` 注意事項の本文（改行はそのまま表示）
