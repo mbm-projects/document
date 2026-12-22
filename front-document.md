@@ -676,6 +676,7 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 | `InputLabel` | `ui/common/InputLabel.tsx` | 入力項目名のラベル |
 | `Loading` | `ui/common/Loading.tsx` | 読み込み中のスピナー |
 | `Pagination` | `ui/common/Pagination.tsx` | ページ送り |
+| `PasswordField` | `ui/common/PasswordField/` | 表示切り替え付きのパスワード欄 |
 | `Popup` | `ui/common/Popup/` | 確認・お知らせのポップアップ（モーダル） |
 | `Pulldown` | `ui/common/Pulldown/` | プルダウン（検索付きにもできる） |
 | `Table` | `ui/common/Table/` | 一覧の表 |
@@ -691,8 +692,6 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 | `ManageLayout` | `layout/ManageLayout.tsx` | `manage/` 配下の共通レイアウト |
 | `Footer` | `layout/Footer.tsx` | フッター |
 | `StudentAccountForm` | `pages/studentAccountForm/StudentAccountForm.tsx` | 学生アカウント情報の入力フォーム |
-| `PasswordField` | `pages/studentAccountForm/PasswordField.tsx` | 表示切り替え付きのパスワード欄 |
-| `EyeIcon` | `pages/studentAccountForm/EyeIcon.tsx` | パスワード欄の目のアイコン |
 | `JudgeField` | `pages/application/JudgeField.tsx` | 申請の項目ごとの「承認」トグルとコメント欄（承認者用） |
 | `RejectReason` | `pages/application/RejectReason.tsx` | 拒否・却下された項目に出す、赤枠の「却下理由」 |
 | `NoticePopup` | `pages/application/NoticePopup.tsx` | 申請時注意事項のポップアップ |
@@ -808,6 +807,16 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 - `currentPage`: `number`（1 始まり）
 - `totalPages`: `number` 1 以下なら何も表示しない
 - `onPageChange`: `(page: number) => void`
+
+### PasswordField
+
+`ui/common/PasswordField/`。伏せ字の入力欄に、表示・非表示を切り替える目のアイコンを重ねる。表示の状態は部品の中で持つ。ラベルは使う側で `InputLabel`（`htmlFor`）を使う
+
+- `id`: `string` 入力欄の id（ラベルの `htmlFor` と同じ値）
+- `value`: `string`
+- `onChange`: `(value: string) => void` イベントではなく文字列を受け取る
+- `onBlur?`: `() => void`
+- `error?`: `string` エラーメッセージ。あるときは入力欄の直下に赤字で出し、枠線を赤にする
 
 ### Popup
 
@@ -984,22 +993,6 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 - `isSubmitting?`: `boolean`（`false`）
 
 型は `@/types/studentAccountForm` にある。
-
-### PasswordField
-
-`pages/studentAccountForm/PasswordField.tsx`
-
-- `id`: `string`
-- `value`: `string`
-- `onChange`: `(value: string) => void`
-- `onBlur?`: `() => void`
-- `error?`: `string` エラーメッセージ
-
-### EyeIcon
-
-`pages/studentAccountForm/EyeIcon.tsx`
-
-- `isVisible`: `boolean`
 
 ### JudgeField
 
