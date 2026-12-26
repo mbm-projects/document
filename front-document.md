@@ -868,6 +868,7 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 - `rowKey`: `(row: T) => string | number`
 - `emptyMessage?`: `ReactNode`（`"データがありません"`）
 - `onRowClick?`: `(row: T) => void`
+- `variant?`: `"filled" | "plain"`（`"filled"`）`plain` は枠なし・背景なしで、紺の見出しの下だけ線
 
 ### Text
 
