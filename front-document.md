@@ -656,7 +656,7 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 
 # 共通コンポーネント一覧
 
-`src/components/` にある部品の一覧（2026-12-17 時点）。同じ役割の部品を作る前にここを確認する。部品を追加・変更したら、この一覧も更新する。
+`src/components/` にある部品の一覧（2026-12-26 時点）。同じ役割の部品を作る前にここを確認する。部品を追加・変更したら、この一覧も更新する。
 
 - パスは `src/components/` からの相対パス。import は `@/components/...`（フォルダになっている部品は、フォルダまでを指定する）
 - `?` が付く props は省略できる。（ ）内は省略したときの値
@@ -692,6 +692,10 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 | `ManageLayout` | `layout/ManageLayout.tsx` | `manage/` 配下の共通レイアウト |
 | `Footer` | `layout/Footer.tsx` | フッター |
 | `StudentAccountForm` | `pages/studentAccountForm/StudentAccountForm.tsx` | 学生アカウント情報の入力フォーム |
+| `AdminArea` | `pages/adminArea/AdminArea.tsx` | 申請の画面の右に置く「管理者エリア」（ステータス・申請への対応またはコメント・申請者情報・PDF印刷） |
+| `ReviewForm` | `pages/adminArea/ReviewForm.tsx` | 管理者エリアの「申請への対応」（承認・拒否・却下の選択、コメント、確定） |
+| `ReviewComment` | `pages/adminArea/ReviewComment.tsx` | 管理者エリアの閲覧のときのコメント（表示だけ） |
+| `ApplicantInfoTable` | `pages/adminArea/ApplicantInfoTable.tsx` | 管理者エリアの申請者情報の表 |
 | `JudgeField` | `pages/application/JudgeField.tsx` | 申請の項目ごとの「承認」トグルとコメント欄（承認者用） |
 | `RejectReason` | `pages/application/RejectReason.tsx` | 拒否・却下された項目に出す、赤枠の「却下理由」 |
 | `NoticePopup` | `pages/application/NoticePopup.tsx` | 申請時注意事項のポップアップ |
@@ -993,6 +997,64 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 - `isSubmitting?`: `boolean`（`false`）
 
 型は `@/types/studentAccountForm` にある。
+
+### AdminArea
+
+`pages/adminArea/AdminArea.tsx`。型は `@/types/adminArea`（`Applicant`・`ReviewDecision`・`ReviewFormValues`）。値と送信処理は持たない（親の `useForm` から受け取る）。パネルの位置と開閉の状態は使う側が決める
+
+- `status`: `Status`（`@/components/ui/ReviewStatusBadge`）
+- `applicant`: `Applicant`（申請者名・学科・学年・メールアドレス）
+- `onClose`: `() => void` 「×」を押したとき
+- `canReview`: `boolean` `true` は申請への対応（`ReviewForm`）、`false` は閲覧（コメントと「PDF印刷」）
+- `canReview` が `true` のとき
+  - `canDismiss`: `boolean` 「却下」を出す（ブース申請のとき）
+  - `control`: `Control<ReviewFormValues>`（初期値は `{ decision: null, comment: "" }`）
+  - `errors`: `FieldErrors<ReviewFormValues>`
+  - `onSubmit`: `React.FormEventHandler<HTMLFormElement>` 「確定」
+  - `isSubmitting?`: `boolean`（`false`）
+- `canReview` が `false` のとき
+  - `comment`: `string` 空のときはグレーで「コメント」
+  - `onPrint`: `() => void` 「PDF印刷」
+
+### ReviewForm
+
+`pages/adminArea/ReviewForm.tsx`。対応はボタンの見た目のラジオボタン（選べるのは 1 つ）
+
+- `canDismiss`: `boolean`
+- `control`: `Control<ReviewFormValues>`
+- `errors`: `FieldErrors<ReviewFormValues>` `decision` は対応のボタンの下、`comment` は入力欄の下に赤字で表示
+- `onSubmit`: `React.FormEventHandler<HTMLFormElement>`
+- `isSubmitting?`: `boolean`（`false`）送信中は操作できない
+
+### ReviewComment
+
+`pages/adminArea/ReviewComment.tsx`
+
+- `comment`: `string` 改行はそのまま表示。空のときはグレーで「コメント」
+
+### ApplicantInfoTable
+
+`pages/adminArea/ApplicantInfoTable.tsx`。長いメールアドレスは折り返す
+
+- `applicant`: `Applicant`
+
+### BoothProvisionalApplication
+
+`pages/boothProvisionalApplication/BoothProvisionalApplication.tsx`。型は `@/types/boothProvisionalApplication`。UIの段階では、上部の確認用プルダウン（ステータス・ユーザー）で表示を切り替える（API通信処理の実装で削除）。管理者エリアはどのユーザーでも閲覧モード
+
+- `application`: `ProvisionalApplicationView`（締め切り・ステータス・セッション・最終アクセス・注意事項・申請者情報・入力欄の初期値・選択肢）
+
+### BoothProvisionalApplicationFields
+
+`pages/boothProvisionalApplication/BoothProvisionalApplicationFields.tsx`。値は親の `useForm`（`useProvisionalApplicationForm`）が持つ
+
+- `mode`: `"input" | "view"` 入力のときだけ入力欄・「＋」・ゴミ箱を出す（閲覧は文字。空は「－」）
+- `control`: `Control<ProvisionalApplicationFormValues>`
+- `errors`: `FieldErrors<ProvisionalApplicationFormValues>` 各入力欄の直下に赤字で表示
+- `options`: `ProvisionalApplicationOptions`（学科・学年・担任・ブース区分の選択肢）
+- `gradeDepartmentFields`: `{ id: string }[]` 学科・学年の行（`useFieldArray` の `fields`）
+- `onAddGradeDepartment`: `() => void`
+- `onRemoveGradeDepartment`: `(index: number) => void` 2 行目以降のゴミ箱
 
 ### JudgeField
 
