@@ -1038,24 +1038,6 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 
 - `applicant`: `Applicant`
 
-### BoothProvisionalApplication
-
-`pages/boothProvisionalApplication/BoothProvisionalApplication.tsx`。型は `@/types/boothProvisionalApplication`。UIの段階では、上部の確認用プルダウン（ステータス・ユーザー）で表示を切り替える（API通信処理の実装で削除）。管理者エリアはどのユーザーでも閲覧モード
-
-- `application`: `ProvisionalApplicationView`（締め切り・ステータス・セッション・最終アクセス・注意事項・申請者情報・入力欄の初期値・選択肢）
-
-### BoothProvisionalApplicationFields
-
-`pages/boothProvisionalApplication/BoothProvisionalApplicationFields.tsx`。値は親の `useForm`（`useProvisionalApplicationForm`）が持つ
-
-- `mode`: `"input" | "view"` 入力のときだけ入力欄・「＋」・ゴミ箱を出す（閲覧は文字。空は「－」）
-- `control`: `Control<ProvisionalApplicationFormValues>`
-- `errors`: `FieldErrors<ProvisionalApplicationFormValues>` 各入力欄の直下に赤字で表示
-- `options`: `ProvisionalApplicationOptions`（学科・学年・担任・ブース区分の選択肢）
-- `gradeDepartmentFields`: `{ id: string }[]` 学科・学年の行（`useFieldArray` の `fields`）
-- `onAddGradeDepartment`: `() => void`
-- `onRemoveGradeDepartment`: `(index: number) => void` 2 行目以降のゴミ箱
-
 ### JudgeField
 
 `pages/application/JudgeField.tsx`。値は持たず、親が `useForm` + `Controller` で渡す
