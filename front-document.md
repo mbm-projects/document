@@ -696,6 +696,7 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 | `ReviewForm` | `pages/adminArea/ReviewForm.tsx` | 管理者エリアの「申請への対応」（承認・拒否・却下の選択、コメント、確定） |
 | `ReviewComment` | `pages/adminArea/ReviewComment.tsx` | 管理者エリアの閲覧のときのコメント（表示だけ） |
 | `ApplicantInfoTable` | `pages/adminArea/ApplicantInfoTable.tsx` | 管理者エリアの申請者情報の表 |
+| `BoothInfo` | `pages/application/BoothInfo.tsx` | 申請画面の上部の対象ブースの情報（店舗名・企画・学年・学科・ブース区分） |
 | `JudgeField` | `pages/application/JudgeField.tsx` | 申請の項目ごとの「承認」トグルとコメント欄（承認者用） |
 | `RejectReason` | `pages/application/RejectReason.tsx` | 拒否・却下された項目に出す、赤枠の「却下理由」 |
 | `NoticePopup` | `pages/application/NoticePopup.tsx` | 申請時注意事項のポップアップ |
@@ -1037,6 +1038,12 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 `pages/adminArea/ApplicantInfoTable.tsx`。長いメールアドレスは折り返す
 
 - `applicant`: `Applicant`
+
+### BoothInfo
+
+`pages/application/BoothInfo.tsx`。文字の表示だけ。備品・予算・予算使用・売上の申請画面で使う
+
+- `booth`: `ApplicationBooth`（`@/types/applicationBooth`。企画名・店舗名・学年と学科の表示・ブース区分の表示。店舗名が `null` のときは見出しに「－」）
 
 ### JudgeField
 
